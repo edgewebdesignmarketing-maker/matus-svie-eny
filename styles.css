@@ -1,0 +1,263 @@
+/* ==========================================================================
+   RE-SKIN TOKENS — change these ~10 lines for the next lead
+   ========================================================================== */
+:root {
+  --c-accent: #E4B078;        /* brand primary: CTA fill, first H1 word, small accents */
+  --c-ink: #1D1D1B;           /* brand secondary: text, second H1 word */
+  --c-bg: #F7F3EC;            /* warm off-white page background */
+  --c-white: #FFFFFF;         /* button surfaces (requested pure white) */
+  --c-muted: #5B564E;         /* secondary text — 6.6:1 on --c-bg */
+  --c-line: #DCD3C5;          /* hairlines, placeholder borders */
+
+  --f-display: "Poiret One", "Didot", Georgia, serif;
+  --f-text: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+
+  --radius: 0;                /* one radius for the whole page */
+  --hero-img-w: 38vw;         /* right image column on desktop (≈35 %) */
+
+  /* 8pt spacing scale */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 16px; --s-4: 24px; --s-5: 32px;
+  --s-6: 48px; --s-7: 64px; --s-8: 96px; --s-9: 128px;
+
+  /* modular type scale, ratio 1.25 */
+  --t-xs: 0.8125rem;   /* 13 — eyebrow, uppercase only */
+  --t-sm: 0.875rem;    /* 14 */
+  --t-base: 1rem;      /* 16 */
+  --t-md: 1.125rem;    /* 18 — lead text desktop */
+  --t-lg: 1.25rem;     /* 20 */
+  --t-h1: clamp(2.5rem, 1.6rem + 4.2vw, 4.75rem); /* 40 → 76 */
+
+  --header-h: 64px;
+  --bar-h: 80px;       /* mobile sticky bar incl. padding */
+  --max-w: 1280px;
+  --gutter: 24px;
+  --margin: 20px;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--f-text);
+  font-size: var(--t-base);
+  line-height: 1.6;
+  padding-bottom: var(--bar-h);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 3px; }
+
+.skip {
+  position: absolute; left: var(--s-3); top: -100px;
+  background: var(--c-ink); color: var(--c-bg);
+  padding: var(--s-2) var(--s-3); z-index: 20;
+}
+.skip:focus { top: var(--s-2); }
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.header {
+  height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--margin);
+  border-bottom: 1px solid var(--c-line);
+}
+.wordmark {
+  font-family: var(--f-text);
+  font-weight: 600;
+  font-size: var(--t-sm);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  min-height: 44px; display: inline-flex; align-items: center;
+}
+.header__phone {
+  font-weight: 600;
+  font-size: var(--t-sm);
+  text-decoration: none;
+  min-height: 44px; display: inline-flex; align-items: center;
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s ease;
+}
+.header__phone:hover { border-bottom-color: var(--c-accent); }
+
+/* ==========================================================================
+   Hero — mobile first (4-col, 20px margins)
+   ========================================================================== */
+.hero { display: grid; }
+.hero__content {
+  padding: var(--s-5) var(--margin) var(--s-6);
+  max-width: 680px;
+}
+.eyebrow {                                   /* #5 location */
+  display: flex; align-items: center; gap: var(--s-3);
+  margin: 0 0 var(--s-4);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: ""; width: var(--s-5); height: 2px; background: var(--c-accent);
+}
+.h1 {                                        /* #1 */
+  margin: 0 0 var(--s-4);
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: var(--t-h1);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.h1__a { color: var(--c-accent); }
+.h1__amp { color: var(--c-muted); font-size: 0.6em; vertical-align: 0.2em; padding: 0 0.1em; }
+.h1__b { color: var(--c-ink); }
+
+.quote {                                     /* #2 — line from the owner's own ad */
+  margin: 0 0 var(--s-3);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  max-width: 34ch;
+}
+.lead {
+  margin: 0 0 var(--s-5);
+  color: var(--c-muted);
+  font-size: var(--t-base);
+  max-width: 60ch;
+}
+.lead strong { color: var(--c-ink); font-weight: 600; }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+
+/* the only two button styles on the page */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 48px;
+  padding: 0 var(--s-4);
+  border: 2px solid var(--c-accent);
+  border-radius: var(--radius);
+  font-family: var(--f-text);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--c-ink);
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.btn--call { background: var(--c-accent); }               /* #3 */
+.btn--call:hover { background: var(--c-white); }          /* keeps brown outline */
+.btn--ghost { background: var(--c-white); border-color: var(--c-ink); } /* #4 */
+.btn--ghost:hover { background: var(--c-accent); border-color: var(--c-accent); }
+.btn__num { font-weight: 500; letter-spacing: 0.02em; }
+
+.hero__media {                               /* #6 */
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--c-line);
+}
+.hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 65%; }
+
+/* load motion — one subtle fade/slide */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__content { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+}
+
+/* ==========================================================================
+   Gallery
+   ========================================================================== */
+.gallery { padding: var(--s-7) var(--margin); border-top: 1px solid var(--c-line); }
+.gallery__inner { max-width: var(--max-w); margin: 0 auto; }
+.gallery__title {
+  margin: 0 0 var(--s-5);
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 2.4375rem; /* 39 */
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.gallery__grid { display: grid; gap: var(--s-3); grid-template-columns: 1fr; }
+.gallery__item { margin: 0; }
+.gallery__item img, .ph { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.ph {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: var(--s-4);
+  border: 1px dashed var(--c-muted);
+  color: var(--c-muted);
+  font-size: var(--t-sm);
+}
+.gallery__item figcaption { margin-top: var(--s-2); font-size: var(--t-sm); color: var(--c-muted); }
+
+/* ==========================================================================
+   Footer + mobile sticky call bar
+   ========================================================================== */
+.footer {
+  padding: var(--s-5) var(--margin);
+  border-top: 1px solid var(--c-line);
+  font-size: var(--t-sm); color: var(--c-muted);
+}
+.footer__inner { max-width: var(--max-w); margin: 0 auto; }
+.footer p { margin: 0; }
+
+.callbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  padding: var(--s-3) var(--margin);
+  padding-bottom: calc(var(--s-3) + env(safe-area-inset-bottom));
+  background: var(--c-bg);
+  border-top: 1px solid var(--c-line);
+}
+.callbar .btn { width: 100%; }
+
+/* ==========================================================================
+   Tablet 768+
+   ========================================================================== */
+@media (min-width: 768px) {
+  :root { --margin: 32px; }
+  .hero__content { padding-top: var(--s-7); padding-bottom: var(--s-7); }
+  .lead { font-size: var(--t-md); }
+  .hero__media { aspect-ratio: 16 / 10; }
+  .gallery__grid { grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
+}
+
+/* ==========================================================================
+   Desktop 1024+ — 12-col, image takes the right ~38 %, full hero height
+   ========================================================================== */
+@media (min-width: 1024px) {
+  :root { --margin: 48px; }
+  body { padding-bottom: 0; }
+  .callbar { display: none; }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) var(--hero-img-w);
+    min-height: calc(100svh - var(--header-h));
+  }
+  .hero__content {
+    align-self: center;
+    max-width: none;
+    padding: var(--s-8) var(--s-8) var(--s-8)
+             max(var(--margin), calc((100vw - var(--max-w)) / 2 + var(--gutter)));
+  }
+  .hero__content > * { max-width: 640px; }
+  .eyebrow { margin-bottom: var(--s-5); }
+  .h1 { margin-bottom: var(--s-5); }
+  .lead { margin-bottom: var(--s-6); }
+  .hero__media { aspect-ratio: auto; height: 100%; border-left: 1px solid var(--c-line); }
+
+  .header { padding-left: max(var(--margin), calc((100vw - var(--max-w)) / 2 + var(--gutter))); }
+  .gallery { padding-top: var(--s-8); padding-bottom: var(--s-8); }
+}
+
+@media (min-width: 1024px) and (max-height: 760px) {
+  .hero__content { padding-top: var(--s-6); padding-bottom: var(--s-6); }
+}
