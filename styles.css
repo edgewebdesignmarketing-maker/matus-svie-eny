@@ -168,6 +168,22 @@ a { color: inherit; }
 }
 .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 65%; }
 
+.hero__visual { position: relative; }
+
+.bubble {                                    /* #6b — second project, circular crop */
+  position: absolute;
+  right: var(--margin);
+  top: calc(var(--s-6) * -1);
+  width: 144px;
+  margin: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 8px solid var(--c-bg);
+  overflow: hidden;
+  background: var(--c-line);
+}
+.bubble img { width: 100%; height: 100%; object-fit: cover; }
+
 /* load motion — one subtle fade/slide */
 @media (prefers-reduced-motion: no-preference) {
   .hero__content { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
@@ -253,6 +269,14 @@ a { color: inherit; }
   .h1 { margin-bottom: var(--s-5); }
   .lead { margin-bottom: var(--s-6); }
   .hero__media { aspect-ratio: auto; height: 100%; border-left: 1px solid var(--c-line); }
+  .hero__visual { height: 100%; }
+  .bubble {
+    --d: clamp(240px, 22vw, 320px);
+    width: var(--d);
+    right: auto;
+    left: calc((var(--d) - var(--s-8)) * -1);   /* 96px of the circle sits over the photo */
+    top: var(--s-5);
+  }
 
   .header { padding-left: max(var(--margin), calc((100vw - var(--max-w)) / 2 + var(--gutter))); }
   .gallery { padding-top: var(--s-8); padding-bottom: var(--s-8); }
